@@ -5,11 +5,11 @@ See [installation.md](installation.md) for instructions. If you want to use Goog
 ## Complete the code
 
 Fill in sections marked with `TODO`. In particular, see
- - [infrastructure/bc_trainer.py](cs224r/infrastructure/bc_trainer.py)
- - [policies/MLP_policy.py](cs224r/policies/MLP_policy.py)
- - [infrastructure/replay_buffer.py](cs224r/infrastructure/replay_buffer.py)
- - [infrastructure/utils.py](cs224r/infrastructure/utils.py)
- - [infrastructure/pytorch_util.py](cs224r/infrastructure/pytorch_util.py)
+ - [Done] [infrastructure/bc_trainer.py](cs224r/infrastructure/bc_trainer.py)
+ - [Done] [policies/MLP_policy.py](cs224r/policies/MLP_policy.py)
+ - [Done] [infrastructure/replay_buffer.py](cs224r/infrastructure/replay_buffer.py)
+ - [Done] [infrastructure/utils.py](cs224r/infrastructure/utils.py)
+ - [Done] [infrastructure/pytorch_util.py](cs224r/infrastructure/pytorch_util.py)
 
 Look for sections maked with `HW1` to see how the edits you make will be used.
 Some other files that you may find relevant

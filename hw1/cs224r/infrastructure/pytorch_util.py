@@ -56,8 +56,15 @@ def build_mlp(
 
     # TODO: return a MLP. This should be an instance of nn.Module
     # Note: nn.Sequential is an instance of nn.Module.
-    
-    raise NotImplementedError
+    network = nn.Sequential(nn.Linear(input_size, size))
+    network.append(activation)
+    for _ in range(n_layers - 1):
+        network.append(nn.Linear(size, size))
+        network.append(activation)
+    network.append(nn.Linear(size, output_size))
+    network.append(output_activation)
+
+    return network
 
 def init_gpu(use_gpu=True, gpu_id=0):
     global device

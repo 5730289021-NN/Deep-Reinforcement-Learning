@@ -105,7 +105,12 @@ class MLPPolicySL(BasePolicy, nn.Module, metaclass=abc.ABCMeta):
             observation = obs[None]
 
         # TODO return the action that the policy prescribes
-        raise NotImplementedError
+        obs_pt = torch.from_numpy(observation).float().to(ptu.device)
+        with torch.no_grad():
+            acs_dist = self.forward(obs_pt)
+            acs = acs_dist.sample()
+        return ptu.to_numpy(acs)
+        
 
     def forward(self, observation: torch.FloatTensor) -> Any:
         """
@@ -120,8 +125,10 @@ class MLPPolicySL(BasePolicy, nn.Module, metaclass=abc.ABCMeta):
         # through it. For example, you can return a torch.FloatTensor. You can also
         # return more flexible objects, such as a
         # `torch.distributions.Distribution` object. It's up to you!
-        
-        raise NotImplementedError
+        mean = self.mean_net(observation)
+        std = torch.exp(self.logstd)
+
+        return torch.distributions.Normal(mean, std)
 
     def update(self, observations, actions):
         """
@@ -134,7 +141,19 @@ class MLPPolicySL(BasePolicy, nn.Module, metaclass=abc.ABCMeta):
         """
         # TODO: update the policy and return the loss. Recall that to update the policy
         # you need to backpropagate the gradient and step the optimizer.
-        loss = TODO
+
+        obs_pt = ptu.from_numpy(observations)
+        exprt_pt = ptu.from_numpy(actions)
+
+        mlp_dist = self.forward(obs_pt)
+
+        log_prob = mlp_dist.log_prob(exprt_pt).sum(dim=-1)
+        # we want to maximize likelihood so we minimize negative of mean
+        loss = -log_prob.mean()
+        
+        self.optimizer.zero_grad()
+        loss.backward()
+        self.optimizer.step()
 
         return {
             'Training Loss': ptu.to_numpy(loss),
