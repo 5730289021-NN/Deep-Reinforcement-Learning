@@ -1,1 +1,3 @@
-# My Personal Deep RL Repo
+# My Personal Deep RL Study
+
+From https://cs224r.stanford.edu/
